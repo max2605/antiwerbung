@@ -26,9 +26,9 @@ Das Windows-Paket enthaelt `antiwerbung-browser.exe`. Das Ubuntu-Paket enthaelt 
 
 ## Funktionsweise
 
-- Standardmodus: nur der exakt aufgerufene Host wird geladen, zum Beispiel `golem.de`.
-- Optionaler Subdomain-Modus: Subdomains derselben Basisdomain duerfen geladen werden, zum Beispiel `static.golem.de`.
-- Blockliste: einzelne Subdomains koennen trotz Subdomain-Modus gesperrt werden, zum Beispiel `werbung.golem.de`.
+- Standardmodus: nur der exakt aufgerufene Host wird geladen, zum Beispiel `website.tld`.
+- Optionaler Subdomain-Modus: Subdomains derselben Basisdomain duerfen geladen werden, zum Beispiel `static.website.tld`.
+- Blockliste: einzelne Subdomains koennen trotz Subdomain-Modus gesperrt werden, zum Beispiel `werbung.website.tld`.
 - Geblockte Requests werden im Seitenpanel protokolliert.
 
 Der Browser ersetzt keine vollstaendige Filterlisten-Loesung. Er verfolgt bewusst den strengeren Ansatz: Nur die Domain, die der Nutzer angefordert hat, darf Netzwerkdaten liefern.

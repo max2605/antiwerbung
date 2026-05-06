@@ -8,34 +8,34 @@ const {
 } = require("../src/policy");
 
 test("allows only the exact target host by default", () => {
-  const policy = createPolicy({ url: "https://golem.de" });
+  const policy = createPolicy({ url: "https://website.tld" });
 
-  assert.equal(shouldAllowRequest(policy, "https://golem.de/news"), true);
-  assert.equal(shouldAllowRequest(policy, "https://static.golem.de/app.js"), false);
+  assert.equal(shouldAllowRequest(policy, "https://website.tld/news"), true);
+  assert.equal(shouldAllowRequest(policy, "https://static.website.tld/app.js"), false);
   assert.equal(shouldAllowRequest(policy, "https://tracker.example/pixel"), false);
 });
 
 test("allows sibling subdomains only when subdomain mode is enabled", () => {
   const policy = createPolicy({
-    url: "https://www.golem.de",
+    url: "https://www.website.tld",
     allowSubdomains: true
   });
 
-  assert.equal(shouldAllowRequest(policy, "https://static.golem.de/app.js"), true);
-  assert.equal(shouldAllowRequest(policy, "https://img.golem.de/logo.png"), true);
+  assert.equal(shouldAllowRequest(policy, "https://static.website.tld/app.js"), true);
+  assert.equal(shouldAllowRequest(policy, "https://img.website.tld/logo.png"), true);
   assert.equal(shouldAllowRequest(policy, "https://example.com/ad.js"), false);
 });
 
 test("keeps blocked subdomains blocked in subdomain mode", () => {
   const policy = createPolicy({
-    url: "https://golem.de",
+    url: "https://website.tld",
     allowSubdomains: true,
-    blockedSubdomains: ["werbung.golem.de"]
+    blockedSubdomains: ["werbung.website.tld"]
   });
 
-  assert.equal(shouldAllowRequest(policy, "https://static.golem.de/app.js"), true);
-  assert.equal(shouldAllowRequest(policy, "https://werbung.golem.de/banner.js"), false);
-  assert.equal(shouldAllowRequest(policy, "https://cdn.werbung.golem.de/banner.js"), false);
+  assert.equal(shouldAllowRequest(policy, "https://static.website.tld/app.js"), true);
+  assert.equal(shouldAllowRequest(policy, "https://werbung.website.tld/banner.js"), false);
+  assert.equal(shouldAllowRequest(policy, "https://cdn.werbung.website.tld/banner.js"), false);
 });
 
 test("uses public suffix rules for root domains", () => {
@@ -50,23 +50,23 @@ test("uses public suffix rules for root domains", () => {
 });
 
 test("allows canonical main-frame redirects inside the root domain", () => {
-  const policy = createPolicy({ url: "https://golem.de" });
-  const evaluation = evaluateRequest(policy, "https://www.golem.de/", "mainFrame");
+  const policy = createPolicy({ url: "https://website.tld" });
+  const evaluation = evaluateRequest(policy, "https://www.website.tld/", "mainFrame");
   const canonicalPolicy = canonicalizePolicy(policy, evaluation.canonicalHost);
 
   assert.equal(evaluation.allowed, true);
-  assert.equal(evaluation.canonicalHost, "www.golem.de");
-  assert.equal(canonicalPolicy.targetHost, "www.golem.de");
-  assert.equal(shouldAllowRequest(canonicalPolicy, "https://www.golem.de/app.js"), true);
-  assert.equal(shouldAllowRequest(canonicalPolicy, "https://static.golem.de/app.js"), false);
+  assert.equal(evaluation.canonicalHost, "www.website.tld");
+  assert.equal(canonicalPolicy.targetHost, "www.website.tld");
+  assert.equal(shouldAllowRequest(canonicalPolicy, "https://www.website.tld/app.js"), true);
+  assert.equal(shouldAllowRequest(canonicalPolicy, "https://static.website.tld/app.js"), false);
 });
 
 test("does not canonicalize blocked subdomains", () => {
   const policy = createPolicy({
-    url: "https://golem.de",
-    blockedSubdomains: ["www.golem.de"]
+    url: "https://website.tld",
+    blockedSubdomains: ["www.website.tld"]
   });
-  const evaluation = evaluateRequest(policy, "https://www.golem.de/", "mainFrame");
+  const evaluation = evaluateRequest(policy, "https://www.website.tld/", "mainFrame");
 
   assert.equal(evaluation.allowed, false);
   assert.equal(evaluation.canonicalHost, "");
