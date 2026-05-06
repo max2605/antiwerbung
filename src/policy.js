@@ -51,44 +51,96 @@ function isBlockedSubdomain(policy, host) {
 }
 
 function shouldAllowRequest(policy, requestUrl, resourceType = "") {
+  const evaluation = evaluateRequest(policy, requestUrl, resourceType);
+  return evaluation.allowed;
+}
+
+function evaluateRequest(policy, requestUrl, resourceType = "") {
   if (!policy.targetHost) {
-    return true;
+    return {
+      allowed: true,
+      canonicalHost: ""
+    };
   }
 
   let parsed;
   try {
     parsed = new URL(requestUrl);
   } catch {
-    return false;
+    return {
+      allowed: false,
+      canonicalHost: ""
+    };
   }
 
   if (["about:", "data:", "blob:"].includes(parsed.protocol)) {
-    return true;
+    return {
+      allowed: true,
+      canonicalHost: ""
+    };
   }
 
   if (!["http:", "https:", "ws:", "wss:"].includes(parsed.protocol)) {
-    return resourceType === "mainFrame";
+    return {
+      allowed: resourceType === "mainFrame",
+      canonicalHost: ""
+    };
   }
 
   const host = normalizeHost(parsed.hostname);
 
   if (isBlockedSubdomain(policy, host)) {
-    return false;
+    return {
+      allowed: false,
+      canonicalHost: ""
+    };
   }
 
   if (host === policy.targetHost) {
-    return true;
+    return {
+      allowed: true,
+      canonicalHost: ""
+    };
   }
 
   if (policy.allowSubdomains && isSameOrSubdomain(host, policy.rootDomain)) {
-    return true;
+    return {
+      allowed: true,
+      canonicalHost: ""
+    };
   }
 
-  return false;
+  if (resourceType === "mainFrame" && isSameOrSubdomain(host, policy.rootDomain)) {
+    return {
+      allowed: true,
+      canonicalHost: host
+    };
+  }
+
+  return {
+    allowed: false,
+    canonicalHost: ""
+  };
+}
+
+function canonicalizePolicy(policy, host) {
+  const targetHost = normalizeHost(host);
+
+  if (!targetHost || targetHost === policy.targetHost) {
+    return policy;
+  }
+
+  return {
+    ...policy,
+    targetHost,
+    rootDomain: getRootDomain(targetHost)
+  };
 }
 
 module.exports = {
+  canonicalizePolicy,
   createPolicy,
+  evaluateRequest,
   getRootDomain,
   normalizeHost,
   normalizeUrl,

@@ -1,6 +1,6 @@
 const { app, BrowserWindow, ipcMain, session } = require("electron");
 const path = require("path");
-const { createPolicy, shouldAllowRequest } = require("./policy");
+const { canonicalizePolicy, createPolicy, evaluateRequest } = require("./policy");
 
 const state = {
   policy: {
@@ -20,9 +20,14 @@ function sendToRenderer(channel, payload) {
 
 function installRequestFilter() {
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-    const allowed = shouldAllowRequest(state.policy, details.url, details.resourceType);
+    const evaluation = evaluateRequest(state.policy, details.url, details.resourceType);
 
-    if (!allowed) {
+    if (evaluation.canonicalHost) {
+      state.policy = canonicalizePolicy(state.policy, evaluation.canonicalHost);
+      sendToRenderer("policy-updated", state.policy);
+    }
+
+    if (!evaluation.allowed) {
       sendToRenderer("request-blocked", {
         url: details.url,
         resourceType: details.resourceType,
@@ -30,7 +35,7 @@ function installRequestFilter() {
       });
     }
 
-    callback({ cancel: !allowed });
+    callback({ cancel: !evaluation.allowed });
   });
 }
 

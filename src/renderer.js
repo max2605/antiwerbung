@@ -103,6 +103,10 @@ window.antiwerbung.onBlockedRequest((request) => {
   renderBlockedLog();
 });
 
+window.antiwerbung.onPolicyUpdated((policy) => {
+  renderPolicy(policy);
+});
+
 window.addEventListener("DOMContentLoaded", async () => {
   renderPolicy(await window.antiwerbung.policy());
   renderBlockedLog();
