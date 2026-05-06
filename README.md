@@ -24,6 +24,19 @@ Der Build erzeugt vier Archive im Ordner `release/`:
 
 Das Windows-Paket enthaelt `antiwerbung-browser.exe`. Das Ubuntu-Paket enthaelt `start-antiwerbung.sh` und die Linux-Binary `antiwerbung-browser`.
 
+## Downloads
+
+Fertige Pakete stehen unter [GitHub Releases](https://github.com/max2605/antiwerbung/releases) bereit.
+
+Release `v0.1.0` enthaelt:
+
+- Windows: `Antiwerbung-Browser-windows-x64.zip` oder `Antiwerbung-Browser-windows-x64.7z`
+- Ubuntu/Linux: `Antiwerbung-Browser-ubuntu-x64.zip` oder `Antiwerbung-Browser-ubuntu-x64.7z`
+
+Die Windows-Archive enthalten `antiwerbung-browser.exe`. Die Ubuntu-Archive enthalten `start-antiwerbung.sh` und `antiwerbung-browser`.
+
+Die `.exe` und `.sh` werden nicht einzeln verteilt, weil die Anwendung die restlichen Electron-Dateien aus dem jeweiligen Archiv zum Starten braucht.
+
 ## Funktionsweise
 
 - Standardmodus: nur der exakt aufgerufene Host wird geladen, zum Beispiel `website.tld`.
