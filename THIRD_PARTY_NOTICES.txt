@@ -1,0 +1,18 @@
+Antiwerbung Browser third-party notices
+======================================
+
+Antiwerbung Browser itself is licensed under the MIT License.
+See LICENSE or LICENSE-ANTIWERBUNG.txt.
+
+The packaged desktop application also contains Electron and Chromium runtime
+files. Those files keep their own upstream licenses.
+
+Important package files:
+
+- LICENSE-ANTIWERBUNG.txt: MIT License for Antiwerbung Browser.
+- LICENSE: Electron license file included by Electron.
+- LICENSES.chromium.html: Chromium third-party license bundle.
+
+Some Chromium or development dependencies can use permissive licenses such as
+Apache-2.0, BSD, ISC, MIT, Python-2.0, or BlueOak. These third-party licenses do
+not change the Antiwerbung Browser project license from MIT.

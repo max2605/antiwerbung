@@ -51,6 +51,8 @@ async function main() {
 
     const appPath = appPaths[0];
 
+    await copyLicenseFiles(appPath);
+
     if (target.launcher) {
       await writeLinuxLauncher(appPath, target.launcher);
     }
@@ -60,6 +62,17 @@ async function main() {
   }
 
   await fs.rm(buildDir, { recursive: true, force: true });
+}
+
+async function copyLicenseFiles(appPath) {
+  await fs.copyFile(
+    path.join(rootDir, "LICENSE"),
+    path.join(appPath, "LICENSE-ANTIWERBUNG.txt")
+  );
+  await fs.copyFile(
+    path.join(rootDir, "THIRD_PARTY_NOTICES.txt"),
+    path.join(appPath, "THIRD_PARTY_NOTICES.txt")
+  );
 }
 
 async function writeLinuxLauncher(appPath, launcherName) {

@@ -37,6 +37,14 @@ Die Windows-Archive enthalten `antiwerbung-browser.exe`. Die Ubuntu-Archive enth
 
 Die `.exe` und `.sh` werden nicht einzeln verteilt, weil die Anwendung die restlichen Electron-Dateien aus dem jeweiligen Archiv zum Starten braucht.
 
+## Lizenz
+
+Dieses Projekt ist unter der MIT License veroeffentlicht, siehe `LICENSE`.
+
+In den entpackten Release-Paketen liegt die Projektlizenz zusaetzlich als `LICENSE-ANTIWERBUNG.txt`, damit sie neben den Electron/Chromium-Lizenzdateien eindeutig erkennbar ist.
+
+Die Dateien `LICENSE` und `LICENSES.chromium.html` im entpackten Paket stammen von Electron/Chromium. Darin koennen weitere permissive Drittanbieter-Lizenzen wie Apache-2.0, BSD, ISC oder MIT aufgefuehrt sein. Diese Drittanbieter-Lizenzen aendern die Lizenz dieses Projekts nicht.
+
 ## Funktionsweise
 
 - Standardmodus: nur der exakt aufgerufene Host wird geladen, zum Beispiel `website.tld`.
