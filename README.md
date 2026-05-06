@@ -9,6 +9,21 @@ npm install
 npm start
 ```
 
+## Pakete bauen
+
+```powershell
+npm run package
+```
+
+Der Build erzeugt vier Archive im Ordner `release/`:
+
+- `Antiwerbung-Browser-windows-x64.zip`
+- `Antiwerbung-Browser-windows-x64.7z`
+- `Antiwerbung-Browser-ubuntu-x64.zip`
+- `Antiwerbung-Browser-ubuntu-x64.7z`
+
+Das Windows-Paket enthaelt `antiwerbung-browser.exe`. Das Ubuntu-Paket enthaelt `start-antiwerbung.sh` und die Linux-Binary `antiwerbung-browser`.
+
 ## Funktionsweise
 
 - Standardmodus: nur der exakt aufgerufene Host wird geladen, zum Beispiel `golem.de`.

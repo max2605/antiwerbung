@@ -5,6 +5,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "package": "node scripts/package.js",
     "test": "node --test",
     "lint": "eslint ."
   },
@@ -20,7 +21,9 @@
     "tldts": "^7.0.30"
   },
   "devDependencies": {
+    "@electron/packager": "^20.0.0",
     "@eslint/js": "^9.26.0",
+    "7zip-bin": "^5.2.0",
     "electron": "^42.0.0",
     "eslint": "^9.26.0"
   }
