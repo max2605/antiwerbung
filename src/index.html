@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antiwerbung Browser</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="browser-pane">
+        <form class="toolbar" id="navigation-form">
+          <div class="address-group">
+            <button class="icon-button" id="back-button" type="button" title="Zurueck" aria-label="Zurueck">‹</button>
+            <button class="icon-button" id="forward-button" type="button" title="Vor" aria-label="Vor">›</button>
+            <button class="icon-button" id="reload-button" type="button" title="Neu laden" aria-label="Neu laden">↻</button>
+            <input id="address-input" type="text" value="https://golem.de" autocomplete="off" spellcheck="false" aria-label="Adresse">
+            <button class="primary-button" type="submit">Laden</button>
+          </div>
+          <label class="switch">
+            <input id="subdomain-toggle" type="checkbox">
+            <span>Subdomains erlauben</span>
+          </label>
+        </form>
+
+        <webview id="browser-view" src="about:blank" allowpopups="false"></webview>
+      </section>
+
+      <aside class="side-panel">
+        <div class="status-block">
+          <span class="label">Aktive Regel</span>
+          <strong id="policy-host">Kein Ziel</strong>
+          <span id="policy-mode">Host-only</span>
+        </div>
+
+        <div class="panel-section">
+          <label for="blocked-subdomains">Gesperrte Subdomains</label>
+          <textarea id="blocked-subdomains" spellcheck="false" placeholder="werbung.golem.de&#10;ads.golem.de"></textarea>
+        </div>
+
+        <div class="panel-section blocked-header">
+          <div>
+            <span class="label">Blockierte Requests</span>
+            <strong id="blocked-count">0</strong>
+          </div>
+          <button id="clear-log-button" type="button">Leeren</button>
+        </div>
+
+        <ol id="blocked-log" class="blocked-log"></ol>
+      </aside>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

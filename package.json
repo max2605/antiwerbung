@@ -1,0 +1,27 @@
+{
+  "name": "antiwerbung",
+  "version": "0.1.0",
+  "description": "Host-only browser prototype that blocks third-party requests and optional subdomains.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "browser",
+    "privacy",
+    "tracker-blocking",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "tldts": "^7.0.30"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "electron": "^42.0.0",
+    "eslint": "^9.26.0"
+  }
+}
